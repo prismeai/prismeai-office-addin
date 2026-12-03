@@ -363,7 +363,7 @@ test('a sheet is added without taking the user away from the one on screen', asy
   await assert.rejects(pane.exec('excel_add_sheet', { name: '  ' }), /name is required/);
 });
 
-test('a chart is created on the sheet that holds the range, with the requested type', async () => {
+test('a chart is created on the sheet that holds the range, with the requested type, next to its data', async () => {
   const workbook = book(sales(12));
   const pane = excel(workbook);
   await pane.exec('excel_add_chart', { address: 'B1:D13', type: 'line', title: 'Ventes par mois' });
@@ -371,6 +371,8 @@ test('a chart is created on the sheet that holds the range, with the requested t
   assert.equal(workbook.sheets[0].charts[0].type, 'Line');
   assert.equal(workbook.sheets[0].charts[0].source, 'Ventes!B1:D13');
   assert.equal(workbook.sheets[0].charts[0].title.text, 'Ventes par mois');
+  // Placed next to its source (B:D), one column apart, so that it hides no data.
+  assert.equal(workbook.sheets[0].charts[0].position, 'Ventes!F1');
   await assert.rejects(pane.exec('excel_add_chart', { address: 'A1:B2', type: 'radar' }), /type must be one of column, bar, line, pie, area, scatter/);
 });
 
