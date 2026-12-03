@@ -9,7 +9,10 @@ selection or the open message, and — when its tools are enabled — works in i
 find a passage in a long document, compute over a large sheet, rewrite a
 paragraph or a slide, fill an Excel range, prepare a reply or a meeting.
 
-<!-- VIDEO: thumbnail linking to the usage video, added with the video. -->
+[![Video: the Prisme.ai agent at work in Word, Excel, PowerPoint and Outlook](docs/media/usage-video.png)](docs/media/usage-video-en.mp4)
+
+▶ **[Watch the usage video](docs/media/usage-video-en.mp4)** (under two minutes, in English) ·
+[Version française](docs/media/usage-video-fr.mp4)
 
 ## Documentation
 

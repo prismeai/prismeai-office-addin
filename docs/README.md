@@ -2,6 +2,9 @@
 
 > Chat with a Prisme.ai agent that knows the document or email you have open, in Word, Excel, PowerPoint and Outlook.
 
+▶ **Video:** [the add-in at work in Word, Excel, PowerPoint and Outlook](media/usage-video-en.mp4)
+(under two minutes · [en français](media/usage-video-fr.mp4)).
+
 ## User guide
 
 For people who use the add-in in Office.

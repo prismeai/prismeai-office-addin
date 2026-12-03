@@ -14,6 +14,10 @@ email you are reading. You don't copy or paste anything.
 
 ![The Prisme.ai pane next to a contract in Word, with the agent's summary of the termination clause](../images/user-overview-word.png)
 
+▶ **See it in under two minutes:** [usage video](../media/usage-video-en.mp4) —
+find a clause in a contract, total a large sheet and chart it, shorten a slide
+title, prepare an email reply ([en français](../media/usage-video-fr.mp4)).
+
 ## What you can do
 
 | In | Ask the agent to… |
