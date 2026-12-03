@@ -344,9 +344,15 @@ async function excelAddChart({ address, type, title, sheet }) {
   if (!chartType) throw new Error(`type must be one of ${Object.keys(CHART_TYPES).join(', ')}`);
   return Excel.run(async (ctx) => {
     const target = targetSheet(ctx, sheet);
-    const chart = target.charts.add(chartType, target.getRange(address), 'Auto');
+    const source = target.getRange(address);
+    source.load('rowIndex,columnIndex,columnCount');
+    const chart = target.charts.add(chartType, source, 'Auto');
     if (title) chart.title.text = String(title);
     chart.load('name');
+    await ctx.sync();
+    // Excel drops a new chart at the top left of the view, over the data:
+    // move it next to its source, one column apart, level with its first row.
+    chart.setPosition(target.getCell(source.rowIndex, source.columnIndex + source.columnCount + 1));
     await ctx.sync();
     return { ok: true, chart: chart.name };
   });

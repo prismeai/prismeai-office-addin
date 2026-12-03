@@ -308,6 +308,7 @@ function fakeExcel(book, env) {
         return range(sheet, b.r, b.c, b.nr, b.nc);
       },
       getRangeByIndexes: (r, c, nr, nc) => range(sheet, r, c, nr, nc),
+      getCell: (r, c) => range(sheet, r, c, 1, 1),
       getUsedRangeOrNullObject: () => range(sheet, 0, 0, SHEET_ROWS, SHEET_COLS).getUsedRangeOrNullObject(),
       findAllOrNullObject: (query, criteria) =>
         range(sheet, 0, 0, SHEET_ROWS, SHEET_COLS).findAllOrNullObject(query, criteria),
@@ -316,7 +317,8 @@ function fakeExcel(book, env) {
       },
       charts: {
         add(type, source, seriesBy) {
-          const chart = { type, source: source.address, seriesBy, title: { text: '' }, name: 'Chart 1', load() {} };
+          const chart = { type, source: source.address, seriesBy, title: { text: '' }, name: 'Chart 1', load() {},
+            setPosition(start) { chart.position = start.address; } };
           (sheet.charts = sheet.charts || []).push(chart);
           return chart;
         },

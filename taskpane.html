@@ -52,14 +52,15 @@
       /* ── Chat screen ────────────────────────────────────────────────── */
       #frame { flex: 1; border: 0; width: 100%; }
       #frame.hidden { display: none; }
-      .float { position: fixed; top: 8px; z-index: 5; display: inline-flex; align-items: center;
+      /* The pane's own buttons sit in a bar above the chat, never over it. */
+      #toolbar { flex: none; display: flex; justify-content: flex-end; gap: 4px; padding: 6px 8px;
+        border-bottom: 1px solid hsl(var(--border)); background: #fff; }
+      #config:not(.hidden) ~ #toolbar { display: none; }
+      .float { display: inline-flex; align-items: center;
         justify-content: center; width: 28px; height: 28px; border: 0; border-radius: 8px;
         background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; opacity: .7; }
       .float:hover { opacity: 1; background: hsl(var(--border) / .5); }
       .float.hidden { display: none; }
-      #quote { right: 76px; }
-      #newchat { right: 42px; }
-      #gear { right: 8px; }
     </style>
   </head>
   <body>
@@ -112,9 +113,11 @@
       </div>
     </div>
 
-    <button id="quote" class="float hidden" title="Quote the selection"></button>
-    <button id="newchat" class="float hidden" title="New conversation"></button>
-    <button id="gear" class="float hidden" title="Connection settings"></button>
+    <div id="toolbar">
+      <button id="quote" class="float hidden" title="Quote the selection"></button>
+      <button id="newchat" class="float hidden" title="New conversation"></button>
+      <button id="gear" class="float hidden" title="Connection settings"></button>
+    </div>
     <iframe id="frame" class="hidden" allow="microphone; clipboard-write"></iframe>
 
     <!-- Classic scripts sharing one scope, in this order: the tools, then the shell. -->
