@@ -44,7 +44,7 @@ With the document tools, the agent can:
 - write values or formulas into a range, starting from a cell you name;
 - add a sheet;
 - add a chart (column, bar, line, pie, area or scatter) from a range. The chart
-  is placed to the right of the data, so that it hides nothing.
+  is placed to the right of all the data of the sheet, so that it hides nothing.
 
 Undo a change with **Ctrl+Z** (**⌘+Z** on Mac). Your organization can require
 your approval before each change: see

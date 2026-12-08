@@ -48,7 +48,7 @@ search or an aggregation that runs out of time returns what it has, flagged
 | `excel_compute` | `{ op, value?, group_by?, filter?, sheet? }` — `op` is sum, count, average, min or max; columns are named by header or by letter; `filter` is `{ column, equals }`. Computes over the whole table without handing its rows to the agent | Excel |
 | `excel_write_range` | `{ address, values, sheet? }` — `address` is the top-left cell, `values` a 2D array | Excel |
 | `excel_add_sheet` | `{ name }` | Excel |
-| `excel_add_chart` | `{ address, type?, title?, sheet? }` — `type` is column, bar, line, pie, area or scatter; the chart is placed to the right of its source range, so that it hides no data | Excel |
+| `excel_add_chart` | `{ address, type?, title?, sheet? }` — `type` is column, bar, line, pie, area or scatter; the chart is placed to the right of the used range of the sheet, level with the source's first row, so that it hides no data | Excel |
 | `powerpoint_write_slide` | `{ text, slide, shape? }` — `shape` is a shape `id` (from `office_read` or `office_search`) whose text is replaced; without it a new text box is added | PowerPoint |
 | `powerpoint_add_slide` | `{ like?, position?, duplicate? }` — adds an empty slide with the layout of slide `like` (or a full copy with `duplicate`), at slide number `position` (defaults to the end); returns the new slide's shapes | PowerPoint |
 | `powerpoint_delete_slide` | `{ slide }` | PowerPoint |
