@@ -346,13 +346,21 @@ async function excelAddChart({ address, type, title, sheet }) {
     const target = targetSheet(ctx, sheet);
     const source = target.getRange(address);
     source.load('rowIndex,columnIndex,columnCount');
+    const used = target.getUsedRangeOrNullObject(true);
+    used.load('columnIndex,columnCount');
     const chart = target.charts.add(chartType, source, 'Auto');
     if (title) chart.title.text = String(title);
     chart.load('name');
     await ctx.sync();
     // Excel drops a new chart at the top left of the view, over the data:
-    // move it next to its source, one column apart, level with its first row.
-    chart.setPosition(target.getCell(source.rowIndex, source.columnIndex + source.columnCount + 1));
+    // move it to the right of all the data of the sheet, not only its source
+    // (which may be part of a wider table), one column apart, level with the
+    // source's first row.
+    const lastColumn = Math.max(
+      source.columnIndex + source.columnCount,
+      used.isNullObject ? 0 : used.columnIndex + used.columnCount,
+    );
+    chart.setPosition(target.getCell(source.rowIndex, lastColumn + 1));
     await ctx.sync();
     return { ok: true, chart: chart.name };
   });
