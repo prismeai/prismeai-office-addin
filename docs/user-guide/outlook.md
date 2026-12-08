@@ -5,7 +5,8 @@
 ## What the agent knows
 
 - **When you read an email**: its subject, sender, recipients and body.
-- **When you write an email**: the text you selected in it.
+- **When you write an email**: its subject, recipients and body, including the
+  earlier messages quoted below your text, and the text you selected in it.
 
 The agent works on the open email only. It does not read your other emails,
 your folders or your calendar.
