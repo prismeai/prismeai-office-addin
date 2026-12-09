@@ -22,7 +22,16 @@ vendor/msal-browser.min.js  msal-popup-relay.min.js  msal-redirect-bridge.min.js
 The last two lines are used by single sign-on only: Microsoft's sign-in
 library, and the sign-in windows of Office on the web.
 
-`npm run package` builds a zip containing exactly these files in `dist/`.
+`npm run package` builds a zip containing exactly these files in `dist/`. An
+instance that has the `office-mcp` workspace also publishes them, at the version
+of that workspace:
+`https://api.your-company.com/v2/workspaces/office-mcp/assets/dist/public/office/<file>`
+(its `VERSION.json` gives the commit of this repository).
+
+Host them **outside the Prisme.ai instance**: the instance does not serve the
+task pane, and its pages and workspace files refuse to be framed by Office. A
+task pane on another origin than the chat also keeps the user's Prisme.ai
+session out of its reach.
 
 Server requirements:
 
@@ -99,7 +108,13 @@ curl -sI https://office.your-company.com/icons/icon-32.png
      [Troubleshooting](troubleshooting.md)). Office desktop only needs the task
      pane host.
 
-3. **Document tools (optional).** For the agent to read beyond the beginning
+3. **Single sign-on only: allow the task pane host on the API.** The task pane
+   exchanges the Microsoft token itself, from its own origin. Add that origin
+   to `CORS_ADDITIONAL_ALLOWED_ORIGINS` on the api-gateway and restart it (on a
+   Prisme.ai SaaS instance, send it to Prisme.ai). See
+   [Single sign-on](single-sign-on.md). Anonymous sign-in needs nothing.
+
+4. **Document tools (optional).** For the agent to read beyond the beginning
    of a long document, search it, compute over a sheet and write into the
    document, install the `office-mcp` workspace on the instance and attach it
    to the agent (slug `slug:office-mcp`). See [Agent tools](agent-setup.md).
