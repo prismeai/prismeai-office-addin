@@ -48,9 +48,14 @@ ID, use the app registration of the provider you add for the add-in
    Office, and the sign-in landing page for Office on the web:
 
    ```
-   brk-multihub://office.your-company.com
-   https://office.your-company.com/auth-redirect.html
+   brk-multihub://cdn-assets.prisme.ai
+   https://cdn-assets.prisme.ai/office/cdn/auth-redirect.html
    ```
+
+   These are the values for the Prisme.ai CDN. With your own host, use its
+   host name and the address of its `auth-redirect.html`, for example
+   `brk-multihub://office.your-company.com` and
+   `https://office.your-company.com/auth-redirect.html`.
 
    They must be of type **Single-page application**, not **Web**.
 
@@ -94,8 +99,12 @@ the API. Add it to the `CORS_ADDITIONAL_ALLOWED_ORIGINS` environment variable
 of the **api-gateway** service (comma-separated), then restart the service:
 
 ```
-CORS_ADDITIONAL_ALLOWED_ORIGINS=https://office.your-company.com
+CORS_ADDITIONAL_ALLOWED_ORIGINS=https://cdn-assets.prisme.ai
 ```
+
+This is the origin of the Prisme.ai CDN; with your own host, use its origin
+(for example `https://office.your-company.com`). Keep the values already in
+the variable. On a Prisme.ai SaaS instance, ask Prisme.ai.
 
 The api-gateway also calls `https://login.microsoftonline.com` to download
 Entra ID's signing keys (and, for browser sign-in through the provider, to
@@ -108,7 +117,7 @@ enough: it must also forward `login.microsoftonline.com`.
 
 ```bash
 npm run manifest -- \
-  --host https://office.your-company.com \
+  --host https://cdn-assets.prisme.ai/office/cdn \
   --instance https://studio.your-company.com \
   --api https://api.your-company.com/v2 \
   --agent <agent-id> \

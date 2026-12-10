@@ -7,6 +7,34 @@ instance. Check the [Requirements](requirements.md) first.
 
 ## Step 1 — Host the task pane
 
+The task pane is a set of static files. Use the copy that Prisme.ai serves on
+its public CDN, or host your own.
+
+### Default: the Prisme.ai CDN
+
+Prisme.ai serves the task pane at:
+
+```
+https://cdn-assets.prisme.ai/office/cdn/taskpane.html
+```
+
+Nothing to host or update on your side. Use these values in the next steps:
+
+| Where | Value |
+|---|---|
+| `--host` option of the manifests (Step 3) | `https://cdn-assets.prisme.ai/office/cdn` |
+| Task pane origin in `CORS_ADDITIONAL_ALLOWED_ORIGINS` and `EMBED_ALLOWED_ORIGINS` (Step 2) | `https://cdn-assets.prisme.ai` |
+| Allowed domains for anonymous access (Step 2) | `cdn-assets.prisme.ai` |
+| Redirect URIs of the Entra app registration, single sign-on only ([Single sign-on](single-sign-on.md)) | `brk-multihub://cdn-assets.prisme.ai`<br>`https://cdn-assets.prisme.ai/office/cdn/auth-redirect.html` |
+| Network allowlist of user devices ([Requirements](requirements.md)) | `cdn-assets.prisme.ai` |
+
+The files on the CDN and the `office-mcp` workspace of your instance must be of
+the same version ([Troubleshooting](troubleshooting.md)). If your instance does
+not keep `office-mcp` up to date, or your security policy requires the task
+pane on your own domain, host your own copy.
+
+### Alternative: your own host
+
 Publish these files from this repository, unchanged, at the root of your HTTPS
 host:
 
@@ -81,9 +109,9 @@ curl -sI https://office.your-company.com/icons/icon-32.png
      it, the anonymous visitor belongs to no organization and the agent is
      refused.
    - If the organization restricts anonymous access to a list of **allowed
-     domains**, that list contains the task pane host (for example
-     `prisme-addin.your-company.com`). The instance checks the host of the page
-     that embeds the chat, which is the task pane.
+     domains**, that list contains the task pane host
+     (`cdn-assets.prisme.ai` with the Prisme.ai CDN). The instance checks the
+     host of the page that embeds the chat, which is the task pane.
 
 2. **Framing.** The chat page `/embed/chat` must be allowed to load inside the
    task pane. Check what your console currently sends:
@@ -99,7 +127,7 @@ curl -sI https://office.your-company.com/icons/icon-32.png
      chain, not only the task pane:
 
      ```
-     EMBED_ALLOWED_ORIGINS=https://office.your-company.com,https://*.officeapps.live.com,https://*.office.com,https://*.cloud.microsoft,https://outlook.office.com,https://outlook.office365.com,https://your-tenant.sharepoint.com,https://your-tenant-my.sharepoint.com
+     EMBED_ALLOWED_ORIGINS=https://cdn-assets.prisme.ai,https://*.officeapps.live.com,https://*.office.com,https://*.cloud.microsoft,https://outlook.office.com,https://outlook.office365.com,https://your-tenant.sharepoint.com,https://your-tenant-my.sharepoint.com
      ```
 
      Restart the console service after changing it. The Microsoft origins above
@@ -110,8 +138,9 @@ curl -sI https://office.your-company.com/icons/icon-32.png
 
 3. **Single sign-on only: allow the task pane host on the API.** The task pane
    exchanges the Microsoft token itself, from its own origin. Add that origin
-   to `CORS_ADDITIONAL_ALLOWED_ORIGINS` on the api-gateway and restart it (on a
-   Prisme.ai SaaS instance, send it to Prisme.ai). See
+   (`https://cdn-assets.prisme.ai` with the Prisme.ai CDN) to
+   `CORS_ADDITIONAL_ALLOWED_ORIGINS` on the api-gateway and restart it (on a
+   Prisme.ai SaaS instance, ask Prisme.ai). See
    [Single sign-on](single-sign-on.md). Anonymous sign-in needs nothing.
 
 4. **Document tools (optional).** For the agent to read beyond the beginning
@@ -127,7 +156,7 @@ From a clone of this repository:
 
 ```bash
 npm run manifest -- \
-  --host https://office.your-company.com \
+  --host https://cdn-assets.prisme.ai/office/cdn \
   --instance https://studio.your-company.com \
   --api https://api.your-company.com/v2 \
   --agent <agent-id>
@@ -140,7 +169,7 @@ both against Microsoft's schema. Both commands must end without error.
 
 | Option | Required | Meaning |
 |---|---|---|
-| `--host` | Yes | HTTPS origin serving the task pane (Step 1). |
+| `--host` | Yes | HTTPS address of the folder serving the task pane: `https://cdn-assets.prisme.ai/office/cdn` with the Prisme.ai CDN, or your own host (Step 1). |
 | `--instance` | Recommended | Platform URL. |
 | `--api` | Recommended | API URL. |
 | `--agent` | Recommended | Agent ID. |

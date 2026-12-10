@@ -80,7 +80,8 @@ token, password or API key in them.
 
 ## Deployment at a glance
 
-1. **Host** the static task pane files on a stable HTTPS host.
+1. **Host** the static task pane files: use the Prisme.ai CDN, or your own
+   stable HTTPS host.
 2. **Prepare the instance**: agent access, framing of `/embed/chat`, and
    optionally the `office-mcp` workspace.
 3. **Configure the agent** in Agent Creator: instructions, the `office-mcp`

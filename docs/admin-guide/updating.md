@@ -2,7 +2,8 @@
 
 > Ship a new version of the task pane, change the configuration, or remove the add-in.
 
-**New version of the task pane** (`taskpane.html`, `taskpane.js`, `tools/`): replace the
+**New version of the task pane** (`taskpane.html`, `taskpane.js`, `tools/`):
+with the Prisme.ai CDN, Prisme.ai publishes it. With your own host, replace the
 files on the host. No change in the admin center. Users get the new version the
 next time they open the pane.
 

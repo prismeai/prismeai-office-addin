@@ -40,6 +40,10 @@ Collect or confirm every item below. Each one maps to a failure described in
 
 **Hosting**
 
+By default, the task pane is served by the Prisme.ai CDN
+(`https://cdn-assets.prisme.ai/office/cdn`): nothing to host. To host it
+yourself:
+
 - [ ] An **HTTPS host** for the task pane, with a certificate trusted by user
       devices, e.g. `https://office.your-company.com`. Any static web server
       works. The host name must be **stable**: it is written into the manifest.
@@ -63,7 +67,7 @@ Collect or confirm every item below. Each one maps to a failure described in
 **Network** — from every user device, over HTTPS (443):
 
 - [ ] `appsforoffice.microsoft.com` (Microsoft's Office.js runtime)
-- [ ] the task pane host
+- [ ] the task pane host (`cdn-assets.prisme.ai` with the Prisme.ai CDN)
 - [ ] the Platform URL and the API URL, including WebSocket connections
 
 **Workstation used to generate the manifests**
