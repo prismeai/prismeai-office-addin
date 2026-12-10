@@ -55,14 +55,17 @@ Details: [Requirements](docs/admin-guide/requirements.md).
 ## Quick start for administrators
 
 ```bash
-npm run package                       # zip of the task pane files → host them over HTTPS
 npm run manifest -- \
-  --host https://office.your-company.com \
+  --host https://cdn-assets.prisme.ai/office/cdn \
   --instance https://studio.your-company.com \
   --api https://api.your-company.com/v2 \
   --agent <agent-id>
 npm run validate                      # dist/manifest.xml + dist/manifest-outlook.xml
 ```
+
+The task pane is served by the Prisme.ai CDN. To host it yourself, build the
+files with `npm run package` and pass your host to `--host`
+([Step 1](docs/admin-guide/installation.md#step-1--host-the-task-pane)).
 
 Then pilot the manifests with one user and deploy them from the Microsoft 365
 admin center: follow [Installation](docs/admin-guide/installation.md).

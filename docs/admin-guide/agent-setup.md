@@ -22,7 +22,7 @@ Then give users access to it:
   - in **AI Governance → Authentication → Anonymous access**, enable anonymous
     access on the agent's organization and pick a role;
   - if the organization restricts anonymous access to **allowed domains**, add
-    the task pane host (for example `office.your-company.com`);
+    the task pane host (`cdn-assets.prisme.ai` with the Prisme.ai CDN);
   - pass the organization slug to `npm run manifest` with `--org`.
 
 ## 2. Write the instructions
