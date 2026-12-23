@@ -50,11 +50,7 @@ vendor/msal-browser.min.js  msal-popup-relay.min.js  msal-redirect-bridge.min.js
 The last two lines are used by single sign-on only: Microsoft's sign-in
 library, and the sign-in windows of Office on the web.
 
-`npm run package` builds a zip containing exactly these files in `dist/`. An
-instance that has the `office-mcp` workspace also publishes them, at the version
-of that workspace:
-`https://api.your-company.com/v2/workspaces/office-mcp/assets/dist/public/office/<file>`
-(its `VERSION.json` gives the commit of this repository).
+`npm run package` builds a zip containing exactly these files in `dist/`.
 
 Host them **outside the Prisme.ai instance**: the instance does not serve the
 task pane, and its pages and workspace files refuse to be framed by Office. A
